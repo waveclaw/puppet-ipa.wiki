@@ -4,7 +4,7 @@ Documentation for the IPA JSON API.
 
 Json requests are from the python module with name "method_name" from the Ipa Python modules.  These match the ipa-client commands named 'method-name'.
 
-`ipa -vv user-show admin` from the mailing list is the json method user_show.
+`ipa -vv user-show admin` from the mailing list is the json method `user_show`.
 
 Method format is fixed for all options and follows roughly Python calling convention for functions:
  1. 'method': 'name_of_method'
