@@ -45,24 +45,26 @@ The API endpoint is only available to authenticated users.
 
 Using cURL from a registered host shows the complexity of the required login for a simple query.
 
-`
-curl -v  \
- -H referer:https://ipa.example.com/ipa  \
- -H "Content-Type:application/x-www-form-urlencoded" \
- -H "Accept:text/plain"\
- -c cookies.jar -b cookies.jar \
- --cacert /etc/ipa/ca.crt  \
- --data "user=my_username&password=SekritPassWord" \
- -X POST https://$IPAHOSTNAME/ipa/session/login_password
-curl -v  \
- -H referer:https://ipa.example.com/ipa  \
- -H "Content-Type:application/json" \
- -H "Accept:applicaton/json"\
- -c cookies.jar -b cookies.jar \
- --cacert /etc/ipa/ca.crt  \
- -d  '{"method":"user_find","params":[[""],{}],"id":0}' \
- -X POST https://ipa.example.com/ipa/session/json
-`
+`curl -v 
+ -H referer:https://ipa.example.com/ipa
+ -H "Content-Type:application/x-www-form-urlencoded"
+ -H "Accept:text/plain"
+ -c cookies.jar -b cookies.jar
+ --cacert /etc/ipa/ca.crt
+ --data "user=my_username&password=SekritPassWord"
+ -X POST https://$IPAHOSTNAME/ipa/session/login_password`
+
+This calls the API function to find all or one user.  The example call is `'{"method":"user_find","params":[[""],{}],"id":0}` but most the boilerplate is mandatory for every call regardless of method.
+
+`curl -v  \
+ -H referer:https://ipa.example.com/ipa
+ -H "Content-Type:application/json"
+ -H "Accept:applicaton/json"
+ -c cookies.jar -b cookies.jar
+ --cacert /etc/ipa/ca.crt
+ -d  '{"method":"user_find","params":[[""],{}],"id":0}'
+ -X POST https://ipa.example.com/ipa/session/json`
+
 This will return a large list of LDAP user entries.
 
 # References
