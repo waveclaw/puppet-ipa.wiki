@@ -1,10 +1,24 @@
 # Introduction
 
-Documentation for the IPA JSON API.
+Documentation for the Identity Policy Audit (IPA) JavaScript Object Notation (JSON) API.
+
+This is largely undocumented. No automatic code documentation is generated when an IPA server is installed like with other large projects like this.  
+
+This documentation will most likely remain both minimal and stale.
+
+## Rational
+
+The native 'jsonapi' types in this Puppet module use some clever meta-programming to talk directly to the endpoints.  Some kind of explanation should exist for their behavior.
+
+# IPA Application Programming Interface 
+
+## Requests
 
 Json requests are from the python module with name "method_name" from the Ipa Python modules.  These match the ipa-client commands named 'method-name'.
 
 `ipa -vv user-show admin` from the mailing list is the json method `user_show`.
+
+Connections are made through HTTPS to the /json URL for the server.
 
 Method format is fixed for all options and follows roughly Python calling convention for functions:
  1. 'method': 'name_of_method'
