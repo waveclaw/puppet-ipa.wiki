@@ -56,7 +56,7 @@ Using cURL from a registered host shows the complexity of the required login for
 
 This calls the API function to find all or one user.  The example call is `'{"method":"user_find","params":[[""],{}],"id":0}` but most the boilerplate is mandatory for every call regardless of method.
 
-`curl -v  \
+`curl -v 
  -H referer:https://ipa.example.com/ipa
  -H "Content-Type:application/json"
  -H "Accept:applicaton/json"
